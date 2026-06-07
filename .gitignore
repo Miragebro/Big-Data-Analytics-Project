@@ -30,3 +30,4 @@ reports/figures/
 # Hadoop / Spark runtime artifacts
 hadoop-docker/tmp/
 hadoop-docker/*.log
+hadoop-docker/*.tar.gz

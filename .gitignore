@@ -19,15 +19,23 @@ env/
 hs_err_pid*.log
 
 # Generated data and derived artifacts
-data/raw/
-data/filtered/
-data/processed/
-data/dashboard/
-data/sample/
-models/
-reports/figures/
+data/raw/*
+!data/raw/.gitkeep
+data/filtered/*
+!data/filtered/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/dashboard/*
+!data/dashboard/.gitkeep
+data/sample/*
+!data/sample/.gitkeep
+models/*
+!models/.gitkeep
+reports/figures/*
+!reports/figures/.gitkeep
 
 # Hadoop / Spark runtime artifacts
-hadoop-docker/tmp/
+hadoop-docker/tmp/*
+!hadoop-docker/tmp/.gitkeep
 hadoop-docker/*.log
 hadoop-docker/*.tar.gz

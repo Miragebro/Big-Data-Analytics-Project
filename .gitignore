@@ -1,0 +1,32 @@
+# Python cache and local environments
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Local environment and editor files
+.env
+.streamlit/
+.vscode/
+
+# Logs and crash dumps
+*.log
+hs_err_pid*.log
+
+# Generated data and derived artifacts
+data/raw/
+data/filtered/
+data/processed/
+data/dashboard/
+data/sample/
+models/
+reports/figures/
+
+# Hadoop / Spark runtime artifacts
+hadoop-docker/tmp/
+hadoop-docker/*.log

@@ -1,0 +1,11 @@
+duckdb
+joblib
+matplotlib
+numpy
+pandas
+plotly
+pyarrow
+pyspark==3.5.1
+scikit-learn
+seaborn
+streamlit

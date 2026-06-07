@@ -1,0 +1,64 @@
+services:
+
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+
+    environment:
+      CLUSTER_NAME: crm-cluster
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+
+    ports:
+      - "9870:9870"
+      - "9000:9000"
+
+    volumes:
+      - namenode_data:/hadoop/dfs/name
+
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+
+      CORE_CONF_fs_defaultFS: hdfs://namenode:9000
+
+      HDFS_CONF_dfs_replication: "1"
+
+      HDFS_CONF_dfs_datanode_use_datanode_hostname: "true"
+
+      HDFS_CONF_dfs_client_use_datanode_hostname: "true"
+
+      HDFS_CONF_dfs_datanode_hostname: datanode
+
+    ports:
+      - "9864:9864"
+      - "9866:9866"
+      - "9867:9867"
+
+    volumes:
+      - datanode_data:/hadoop/dfs/data
+
+    depends_on:
+      - namenode
+
+  spark:
+    image: apache/spark:3.5.1
+    container_name: spark
+
+    ports:
+      - "8080:8080"
+
+    volumes:
+      - ../src:/app
+
+    depends_on:
+      - namenode
+      - datanode
+
+    command: tail -f /dev/null
+
+volumes:
+  namenode_data:
+  datanode_data:
